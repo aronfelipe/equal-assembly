@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equal Assembly Universe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #151515;
+            --bg-tertiary: #1f1f1f;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --accent: #00d4ff;
+            --accent-secondary: #7000ff;
+            --border: #2a2a2a;
+            --success: #00ff88;
+            --warning: #ffaa00;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.1; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.15; }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            width: 100%;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .module-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .module-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .module-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .module-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .module-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Content Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        section h3 {
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            color: var(--text-primary);
+        }
+
+        .section-intro {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+
+        /* Simulator */
+        .simulator {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .registers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .register {
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .register.active {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .register label {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .register input {
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.8rem;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+        }
+
+        .register input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            border: none;
+            border-radius: 8px;
+            padding: 1rem 2rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.2);
+        }
+
+        /* Code Display */
+        .code-block {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+
+        .code-comment {
+            color: #888;
+        }
+
+        .code-instruction {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .code-register {
+            color: var(--success);
+        }
+
+        .code-value {
+            color: var(--warning);
+        }
+
+        /* Output Display */
+        .output {
+            background: var(--bg-primary);
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .output-line {
+            color: var(--success);
+            margin: 0.5rem 0;
+        }
+
+        /* Exercise Cards */
+        .exercise {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .exercise h4 {
+            color: var(--accent);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .drag-area {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .drag-container {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .drag-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--bg-tertiary);
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            min-height: 100px;
+        }
+
+        .drag-item {
+            background: var(--accent);
+            color: var(--bg-primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: move;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .drag-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.5);
+        }
+
+        .drag-item.dragging {
+            opacity: 0.5;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 3rem 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 0 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            border-color: var(--accent);
+            transform: scale(1.02);
+        }
+
+        .timeline-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            z-index: 1;
+        }
+
+        /* Flags Display */
+        .flags-display {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .flag {
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            min-width: 100px;
+            transition: all 0.3s ease;
+        }
+
+        .flag.active {
+            border-color: var(--success);
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .flag-label {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .flag-value {
+            font-size: 1.5rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Memory Viewer */
+        .memory-viewer {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .memory-cell {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.5rem;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .memory-cell.highlight {
+            border-color: var(--accent);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1rem; }
+            section { padding: 3rem 1rem; }
+            section h2 { font-size: 2rem; }
+            .timeline::before { left: 30px; }
+            .timeline-item { flex-direction: column !important; }
+            .timeline-content { margin: 1rem 0; }
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .animate-in {
+            animation: slideIn 0.5s ease-out;
+        }
+
+        /* Status Messages */
+        .status-message {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--success);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .status-message.error {
+            border-left-color: #ff4444;
+        }
+
+        /* Interactive Elements */
+        .interactive-demo {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .step-indicator {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            justify-content: center;
+        }
+
+        .step {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .step.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .step.completed {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        /* Quiz */
+        .quiz-option {
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .quiz-option.incorrect {
+            border-color: #ff4444;
+            background: rgba(255, 68, 68, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#simulator">Simulador</a></li>
+            <li><a href="#lessons">Aulas</a></li>
+            <li><a href="#timeline">Timeline</a></li>
+            <li><a href="#exercises">Exercícios</a></li>
+            <li><a href="#project">Projeto Final</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Equal Assembly Universe</h1>
+        <p>Aprenda Assembly através do ecossistema de um venture builder futurista. Cada módulo Equal representa um conceito fundamental da arquitetura de computadores.</p>
+        
+        <div class="module-grid">
+            <div class="module-card" onclick="scrollToSection('equal-token')">
+                <h3>Equal Token</h3>
+                <p>Registrador AX → Valor Principal</p>
+            </div>
+            <div class="module-card" onclick="scrollToSection('equal-work')">
+                <h3>Equal Work</h3>
+                <p>Registrador BX → Valores Auxiliares</p>
+            </div>
+            <div class="module-card" onclick="scrollToSection('crypto-ex')">
+                <h3>Crypto-Ex</h3>
+                <p>Instrução MOV → Troca de Valores</p>
+            </div>
+            <div class="module-card" onclick="scrollToSection('equal-bank')">
+                <h3>Equal Bank</h3>
+                <p>Memória RAM → Armazenamento</p>
+            </div>
+            <div class="module-card" onclick="scrollToSection('equal-chain')">
+                <h3>Equal Chain</h3>
+                <p>Fluxo de Instruções → Blockchain</p>
+            </div>
+            <div class="module-card" onclick="scrollToSection('equal-cores')">
+                <h3>Equal Cores</h3>
+                <p>ALU → Operações Aritméticas</p>
+            </div>
+            <div class="module-card" onclick="scrollToSection('equal-cloud')">
+                <h3>Equal Cloud</h3>
+                <p>Stack → PUSH/POP</p>
+            </div>
+            <div class="module-card" onclick="scrollToSection('equal-lambda')">
+                <h3>Equal Lambda</h3>
+                <p>Interrupções → INT 21h</p>
+            </div>
+            <div class="module-card" onclick="scrollToSection('equal-security')">
+                <h3>Equal Security</h3>
+                <p>Flags → ZF, CF, SF</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Simulator -->
+    <section id="simulator">
+        <h2>Simulador de Registradores</h2>
+        <p class="section-intro">Interaja com os registradores do processador em tempo real. Experimente diferentes instruções e veja os resultados instantaneamente.</p>
+        
+        <div class="simulator">
+            <div class="registers">
+                <div class="register" id="reg-ax">
+                    <label>AX (Equal Token)</label>
+                    <input type="text" id="input-ax" value="0" maxlength="4">
+                </div>
+                <div class="register" id="reg-bx">
+                    <label>BX (Equal Work)</label>
+                    <input type="text" id="input-bx" value="0" maxlength="4">
+                </div>
+                <div class="register" id="reg-cx">
+                    <label>CX (Counter)</label>
+                    <input type="text" id="input-cx" value="0" maxlength="4">
+                </div>
+                <div class="register" id="reg-dx">
+                    <label>DX (Data)</label>
+                    <input type="text" id="input-dx" value="0" maxlength="4">
+                </div>
+            </div>
+
+            <div class="flags-display">
+                <div class="flag" id="flag-zf">
+                    <div class="flag-label">ZF</div>
+                    <div class="flag-value">0</div>
+                </div>
+                <div class="flag" id="flag-cf">
+                    <div class="flag-label">CF</div>
+                    <div class="flag-value">0</div>
+                </div>
+                <div class="flag" id="flag-sf">
+                    <div class="flag-label">SF</div>
+                    <div class="flag-value">0</div>
+                </div>
+                <div class="flag" id="flag-of">
+                    <div class="flag-label">OF</div>
+                    <div class="flag-value">0</div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn" onclick="executeMOV()">MOV AX, BX</button>
+                <button class="btn" onclick="executeADD()">ADD AX, BX</button>
+                <button class="btn" onclick="executeSUB()">SUB AX, BX</button>
+                <button class="btn" onclick="executeMUL()">MUL BX</button>
+                <button class="btn" onclick="executeXCHG()">XCHG AX, BX</button>
+                <button class="btn btn-secondary" onclick="resetRegisters()">Reset</button>
+            </div>
+
+            <div class="output" id="simulator-output">
+                <div class="output-line">// Simulador pronto. Execute uma instrução!</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lessons Section -->
+    <section id="lessons">
+        <h2>Aulas Interativas</h2>
+        <p class="section-intro">Cada módulo do ecossistema Equal representa um conceito fundamental de Assembly.</p>
+
+        <!-- Lesson 1: Equal Token / Registrador AX -->
+        <div id="equal-token" class="interactive-demo">
+            <h3>🪙 Equal Token → Registrador AX</h3>
+            <p>O <strong>Equal Token</strong> é a moeda principal do ecossistema, assim como <strong>AX</strong> é o registrador de propósito geral mais importante do processador.</p>
+            
+            <div class="code-block">
+                <pre><span class="code-comment">; Equal Cojet: Vamos armazenar o valor inicial no AX</span>
+<span class="code-instruction">MOV</span> <span class="code-register">AX</span>, <span class="code-value">100</span>  <span class="code-comment">; Depositar 100 Equal Tokens no registrador principal</span></pre>
+            </div>
+
+            <button class="btn" onclick="demoEqualToken()">Executar Demo</button>
+            <div class="output" id="output-equal-token"></div>
+        </div>
+
+        <!-- Lesson 2: Equal Work / Registrador BX -->
+        <div id="equal-work" class="interactive-demo">
+            <h3>💼 Equal Work → Registrador BX</h3>
+            <p>No ecossistema Equal, você ganha <strong>Equal Work</strong> ao trabalhar. O registrador <strong>BX</strong> é usado para valores auxiliares e cálculos secundários.</p>
+            
+            <div class="code-block">
+                <pre><span class="code-comment">; Equal Cojet: Registre horas trabalhadas</span>
+<span class="code-instruction">MOV</span> <span class="code-register">BX</span>, <span class="code-value">8</span>   <span class="code-comment">; 8 horas de trabalho</span>
+<span class="code-instruction">MOV</span> <span class="code-register">AX</span>, <span class="code-value">50</span>  <span class="code-comment">; Taxa por hora: 50 Equal</span>
+<span class="code-instruction">MUL</span> <span class="code-register">BX</span>        <span class="code-comment">; AX = AX * BX = 400 Equal ganhos!</span></pre>
+            </div>
+
+            <button class="btn" onclick="demoEqualWork()">Executar Demo</button>
+            <div class="output" id="output-equal-work"></div>
+        </div>
+
+        <!-- Lesson 3: Crypto-Ex / MOV -->
+        <div id="crypto-ex" class="interactive-demo">
+            <h3>🔄 Crypto-Ex → Instrução MOV</h3>
+            <p>A <strong>Crypto-Ex</strong> é a exchange onde você troca Equal Tokens por Equal Work. A instrução <strong>MOV</strong> move valores entre registradores e memória.</p>
+            
+            <div class="code-block">
+                <pre><span class="code-comment">; Equal Cojet: Realize uma troca na exchange</span>
+<span class="code-instruction">MOV</span> <span class="code-register">AX</span>, <span class="code-value">200</span>  <span class="code-comment">; Você tem 200 Equal Tokens</span>
+<span class="code-instruction">MOV</span> <span class="code-register">BX</span>, <span class="code-value">0</span>    <span class="code-comment">; Carteira de Work está vazia</span>
+<span class="code-instruction">MOV</span> <span class="code-register">BX</span>, <span class="code-register">AX</span>   <span class="code-comment">; Transferir todos os tokens para Work</span>
+<span class="code-instruction">MOV</span> <span class="code-register">AX</span>, <span class="code-value">0</span>    <span class="code-comment">; Carteira Equal agora vazia</span></pre>
+            </div>
+
+            <button class="btn" onclick="demoCryptoEx()">Executar Demo</button>
+            <div class="output" id="output-crypto-ex"></div>
+        </div>
+
+        <!-- Lesson 4: Equal Bank / Memória RAM -->
+        <div id="equal-bank" class="interactive-demo">
+            <h3>🏦 Equal Bank → Memória RAM</h3>
+            <p>O <strong>Equal Bank</strong> guarda seus valores com segurança, assim como a <strong>memória RAM</strong> armazena dados permanentemente durante a execução.</p>
+            
+            <div class="code-block">
+                <pre><span class="code-comment">; Equal Cojet: Depositar na conta bancária</span>
+<span class="code-instruction">MOV</span> <span class="code-register">AX</span>, <span class="code-value">1000</span>     <span class="code-comment">; 1000 Equal na mão</span>
+<span class="code-instruction">MOV</span> [<span class="code-value">bank_account</span>], <span class="code-register">AX</span>  <span class="code-comment">; Guardar no banco (memória)</span>
+<span class="code-instruction">MOV</span> <span class="code-register">AX</span>, <span class="code-value">0</span>          <span class="code-comment">; Esvaziar carteira</span>
+<span class="code-instruction">MOV</span> <span class="code-register">AX</span>, [<span class="code-value">bank_account</span>]  <span class="code-comment">; Sacar do banco</span></pre>
+            </div>
+
+            <div class="memory-viewer">
+                <h4>Visualização da Memória Equal Bank</h4>
+                <div class="memory-grid" id="memory-grid"></div>
+            </div>
+
+            <button class="btn" onclick="demoEqualBank()">Executar Demo</button>
+            <div class="output" id="output-equal-bank"></div>
+        </div>
+
+        <!-- Lesson 5: Equal Chain / Fluxo de Instruções -->
+        <div id="equal-chain" class="interactive-demo">
+            <h3>⛓️ Equal Chain → Fluxo de Instruções</h3>
+            <p>A <strong>Equal Chain</strong> é uma blockchain onde cada bloco é uma transação. Em Assembly, cada instrução é executada sequencialmente, formando uma "cadeia" de operações.</p>
+            
+            <div class="code-block">
+                <pre><span class="code-comment">; Equal Cojet: Cada linha é um bloco na chain</span>
+<span class="code-instruction">MOV</span> <span class="code-register">AX</span>, <span class="code-value">100</span>   <span class="code-comment">; Bloco 1: Inicializar</span>
+<span class="code-instruction">ADD</span> <span class="code-register">AX</span>, <span class="code-value">50</span>    <span class="code-comment">; Bloco 2: Adicionar</span>
+<span class="code-instruction">SUB</span> <span class="code-register">AX</span>, <span class="code-value">30</span>    <span class="code-comment">; Bloco 3: Subtrair</span>
+<span class="code-instruction">MOV</span> <span class="code-register">BX</span>, <span class="code-register">AX</span>   <span class="code-comment">; Bloco 4: Transferir resultado</span></pre>
+            </div>
+
+            <div class="step-indicator" id="chain-steps">
+                <div class="step">1</div>
+                <div class="step">2</div>
+                <div class="step">3</div>
+                <div class="step">4</div>
+            </div>
+
+            <button class="btn" onclick="demoEqualChain()">Executar Chain</button>
+            <div class="output" id="output-equal-chain"></div>
+        </div>
+
+        <!-- Lesson 6: Equal Cores / ALU -->
+        <div id="equal-cores" class="interactive-demo">
+            <h3>⚙️ Equal Cores → ALU (Unidade Aritmética e Lógica)</h3>
+            <p>Os <strong>Equal Cores</strong> processam todas as operações matemáticas do ecossistema, assim como a <strong>ALU</strong> realiza operações aritméticas e lógicas.</p>
+            
+            <div class="code-block">
+                <pre><span class="code-comment">; Equal Cojet: Operações nos cores de processamento</span>
+<span class="code-instruction">MOV</span> <span class="code-register">AX</span>, <span class="code-value">25</span>   <span class="code-comment">; Core recebe primeiro valor</span>
+<span class="code-instruction">MOV</span> <span class="code-register">BX</span>, <span class="code-value">75</span>   <span class="code-comment">; Core recebe segundo valor</span>
+<span class="code-instruction">ADD</span> <span class="code-register">AX</span>, <span class="code-register">BX</span>   <span class="code-comment">; Core executa: 25 + 75 = 100</span>
+<span class="code-instruction">SUB</span> <span class="code-register">AX</span>, <span class="code-value">20</span>   <span class="code-comment">; Core executa: 100 - 20 = 80</span>
+<span class="code-instruction">MUL</span> <span class="code-register">BX</span>        <span class="code-comment">; Core executa: 80 * 75 = 6000</span></pre>
+            </div>
+
+            <button class="btn" onclick="demoEqualCores()">Executar nos Cores</button>
+            <div class="output" id="output-equal-cores"></div>
+        </div>
+
+        <!-- Lesson 7: Equal Cloud / Stack -->
+        <div id="equal-cloud" class="interactive-demo">
+            <h3>☁️ Equal Cloud → Stack (PUSH/POP)</h3>
+            <p>A <strong>Equal Cloud</strong> armazena temporariamente seus dados, assim como a <strong>Stack</strong> guarda valores de forma temporária usando PUSH e POP.</p>
+            
+            <div class="code-block">
+                <pre><span class="code-comment">; Equal Cojet: Upload e download da cloud</span>
+<span class="code-instruction">MOV</span> <span class="code-register">AX</span>, <span class="code-value">100</span>  <span class="code-comment">; Preparar dados</span>
+<span class="code-instruction">PUSH</span> <span class="code-register">AX</span>       <span class="code-comment">; Upload para cloud (empilhar)</span>
+<span class="code-instruction">MOV</span> <span class="code-register">AX</span>, <span class="code-value">0</span>    <span class="code-comment">; Limpar local</span>
+<span class="code-instruction">POP</span> <span class="code-register">BX</span>        <span class="code-comment">; Download da cloud (desempilhar)</span></pre>
+            </div>
+
+            <div class="memory-viewer">
+                <h4>Stack (Equal Cloud)</h4>
+                <div id="stack-display" style="display: flex; flex-direction: column-reverse; gap: 0.5rem; max-width: 300px; margin: 1rem 0;"></div>
+            </div>
+
+            <button class="btn" onclick="demoEqualCloud()">Executar Cloud Demo</button>
+            <div class="output" id="output-equal-cloud"></div>
+        </div>
+
+        <!-- Lesson 8: Equal Lambda / Interrupções -->
+        <div id="equal-lambda" class="interactive-demo">
+            <h3>🌐 Equal Lambda → Interrupções (INT 21h)</h3>
+            <p>O <strong>Equal Lambda</strong> conecta você à internet e serviços externos, assim como <strong>interrupções</strong> permitem comunicação com o sistema operacional.</p>
+            
+            <div class="code-block">
+                <pre><span class="code-comment">; Equal Cojet: Fazer uma requisição ao sistema</span>
+<span class="code-instruction">MOV</span> <span class="code-register">AH</span>, <span class="code-value">09h</span>       <span class="code-comment">; Função: Exibir string</span>
+<span class="code-instruction">LEA</span> <span class="code-register">DX</span>, <span class="code-value">message</span>  <span class="code-comment">; Carregar endereço da mensagem</span>
+<span class="code-instruction">INT</span> <span class="code-value">21h</span>          <span class="code-comment">; Chamar Lambda (sistema operacional)</span></pre>
+            </div>
+
+            <button class="btn" onclick="demoEqualLambda()">Executar Interrupção</button>
+            <div class="output" id="output-equal-lambda"></div>
+        </div>
+
+        <!-- Lesson 9: Equal Security / Flags -->
+        <div id="equal-security" class="interactive-demo">
+            <h3>🔒 Equal Security → Flags (ZF, CF, SF, OF)</h3>
+            <p>O sistema de <strong>Equal Security</strong> monitora todas as operações e levanta alertas quando necessário, assim como as <strong>flags</strong> indicam estados especiais após operações.</p>
+            
+            <div class="code-block">
+                <pre><span class="code-comment">; Equal Cojet: Sistema de segurança monitorando</span>
+<span class="code-instruction">MOV</span> <span class="code-register">AX</span>, <span class="code-value">5</span>
+<span class="code-instruction">SUB</span> <span class="code-register">AX</span>, <span class="code-value">5</span>    <span class="code-comment">; ZF=1 (Zero Flag) - Resultado é zero!</span>
+<span class="code-instruction">MOV</span> <span class="code-register">AX</span>, <span class="code-value">3</span>
+<span class="code-instruction">SUB</span> <span class="code-register">AX</span>, <span class="code-value">5</span>    <span class="code-comment">; CF=1 (Carry Flag) - Resultado negativo!</span>
+<span class="code-instruction">CMP</span> <span class="code-register">AX</span>, <span class="code-value">0</span>    <span class="code-comment">; SF=1 (Sign Flag) - Número é negativo!</span></pre>
+            </div>
+
+            <button class="btn" onclick="demoEqualSecurity()">Testar Security</button>
+            <div class="output" id="output-equal-security"></div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline">
+        <h2>Timeline do Ecossistema Equal</h2>
+        <p class="section-intro">Veja como cada módulo Equal se conecta aos conceitos de Assembly em ordem cronológica de aprendizado.</p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-icon">1</div>
+                <div class="timeline-content">
+                    <h3>Equal Token & Equal Work</h3>
+                    <p><strong>Conceito Assembly:</strong> Registradores AX e BX</p>
+                    <p>Os registradores são as unidades básicas de armazenamento no processador. AX é o acumulador principal, usado para operações aritméticas e resultados.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon">2</div>
+                <div class="timeline-content">
+                    <h3>Crypto-Ex</h3>
+                    <p><strong>Conceito Assembly:</strong> Instrução MOV</p>
+                    <p>MOV é a instrução mais fundamental, movendo dados entre registradores, memória e valores imediatos. É a base de toda manipulação de dados.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon">3</div>
+                <div class="timeline-content">
+                    <h3>Equal Cores</h3>
+                    <p><strong>Conceito Assembly:</strong> ALU e operações aritméticas</p>
+                    <p>ADD, SUB, MUL, DIV - operações que transformam dados. A ALU é o coração computacional do processador.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon">4</div>
+                <div class="timeline-content">
+                    <h3>Equal Security</h3>
+                    <p><strong>Conceito Assembly:</strong> Flags (ZF, CF, SF, OF)</p>
+                    <p>Após cada operação, flags são automaticamente atualizadas para indicar condições especiais: zero, carry, sinal, overflow.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon">5</div>
+                <div class="timeline-content">
+                    <h3>Equal Bank</h3>
+                    <p><strong>Conceito Assembly:</strong> Memória RAM</p>
+                    <p>Enquanto registradores são rápidos mas limitados, a memória oferece grande capacidade de armazenamento para dados e programas.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon">6</div>
+                <div class="timeline-content">
+                    <h3>Equal Cloud</h3>
+                    <p><strong>Conceito Assembly:</strong> Stack (PUSH/POP)</p>
+                    <p>A pilha é uma estrutura LIFO (Last In, First Out) essencial para chamadas de função, preservação de valores e recursão.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon">7</div>
+                <div class="timeline-content">
+                    <h3>Equal Chain</h3>
+                    <p><strong>Conceito Assembly:</strong> Fluxo de instruções</p>
+                    <p>Programas Assembly executam instrução por instrução sequencialmente, formando uma cadeia lógica de operações.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon">8</div>
+                <div class="timeline-content">
+                    <h3>Equal Lambda</h3>
+                    <p><strong>Conceito Assembly:</strong> Interrupções (INT)</p>
+                    <p>Interrupções permitem comunicação com o sistema operacional para I/O, arquivos, e serviços do sistema.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exercises Section -->
+    <section id="exercises">
+        <h2>Exercícios Interativos</h2>
+        <p class="section-intro">Pratique seus conhecimentos com exercícios interativos do ecossistema Equal.</p>
+
+        <!-- Exercise 1: Drag and Drop -->
+        <div class="exercise">
+            <h4>Exercício 1: Organize a Transação na Crypto-Ex</h4>
+            <p>Arraste as instruções na ordem correta para transferir 100 Equal Tokens de AX para BX:</p>
+            
+            <div class="drag-area">
+                <div class="drag-container">
+                    <h5>Instruções Disponíveis:</h5>
+                    <div class="drag-items" id="available-instructions">
+                        <div class="drag-item" draggable="true">MOV BX, AX</div>
+                        <div class="drag-item" draggable="true">MOV AX, 100</div>
+                        <div class="drag-item" draggable="true">ADD AX, BX</div>
+                        <div class="drag-item" draggable="true">MOV AX, 0</div>
+                    </div>
+                </div>
+                
+                <div class="drag-container">
+                    <h5>Sequência Correta:</h5>
+                    <div class="drag-items" id="solution-area">
+                        <!-- Items will be dragged here -->
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn" onclick="checkExercise1()">Verificar Solução</button>
+            <div class="output" id="output-exercise1"></div>
+        </div>
+
+        <!-- Exercise 2: Quiz -->
+        <div class="exercise">
+            <h4>Exercício 2: Equal Security Quiz</h4>
+            <p>Qual flag será ativada após esta operação?</p>
+            
+            <div class="code-block">
+                <pre><span class="code-instruction">MOV</span> <span class="code-register">AX</span>, <span class="code-value">10</span>
+<span class="code-instruction">SUB</span> <span class="code-register">AX</span>, <span class="code-value">10</span></pre>
+            </div>
+
+            <div id="quiz-options">
+                <div class="quiz-option" onclick="checkQuiz(this, true)">
+                    Zero Flag (ZF) - O resultado é zero
+                </div>
+                <div class="quiz-option" onclick="checkQuiz(this, false)">
+                    Carry Flag (CF) - Houve carry-out
+                </div>
+                <div class="quiz-option" onclick="checkQuiz(this, false)">
+                    Sign Flag (SF) - O resultado é negativo
+                </div>
+                <div class="quiz-option" onclick="checkQuiz(this, false)">
+                    Overflow Flag (OF) - Houve overflow
+                </div>
+            </div>
+
+            <div class="output" id="output-quiz"></div>
+        </div>
+
+        <!-- Exercise 3: Fill in the blanks -->
+        <div class="exercise">
+            <h4>Exercício 3: Complete o código Equal Bank</h4>
+            <p>Preencha as lacunas para depositar 500 Equal no banco e depois sacar:</p>
+            
+            <div class="code-block">
+                <pre><span class="code-instruction">MOV</span> <span class="code-register">AX</span>, <input type="text" id="blank1" style="width: 60px; background: var(--bg-primary); border: 1px solid var(--accent); color: var(--text-primary); padding: 2px 5px; text-align: center;">
+<span class="code-instruction">MOV</span> [bank_account], <input type="text" id="blank2" style="width: 60px; background: var(--bg-primary); border: 1px solid var(--accent); color: var(--text-primary); padding: 2px 5px; text-align: center;">
+<span class="code-instruction">MOV</span> AX, 0
+<span class="code-instruction">MOV</span> <input type="text" id="blank3" style="width: 60px; background: var(--bg-primary); border: 1px solid var(--accent); color: var(--text-primary); padding: 2px 5px; text-align: center;">, [bank_account]</pre>
+            </div>
+
+            <button class="btn" onclick="checkExercise3()">Verificar Código</button>
+            <div class="output" id="output-exercise3"></div>
+        </div>
+
+        <!-- Exercise 4: Stack Operations -->
+        <div class="exercise">
+            <h4>Exercício 4: Operações na Equal Cloud</h4>
+            <p>Use os botões para empilhar e desempilhar valores. Tente manter o controle da ordem!</p>
+            
+            <div style="display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start;">
+                <div>
+                    <input type="number" id="stack-input" placeholder="Valor" style="width: 100px; background: var(--bg-tertiary); border: 1px solid var(--border); color: var(--text-primary); padding: 0.8rem; border-radius: 6px; margin-right: 0.5rem;">
+                    <button class="btn" onclick="pushToStack()">PUSH</button>
+                    <button class="btn btn-secondary" onclick="popFromStack()">POP</button>
+                </div>
+                
+                <div id="stack-visual" style="display: flex; flex-direction: column-reverse; gap: 0.5rem; min-height: 200px; padding: 1rem; background: var(--bg-tertiary); border: 2px dashed var(--border); border-radius: 8px; min-width: 150px;">
+                    <div style="text-align: center; color: var(--text-secondary);">Stack vazia</div>
+                </div>
+            </div>
+
+            <div class="output" id="output-exercise4" style="margin-top: 1rem;"></div>
+        </div>
+    </section>
+
+    <!-- Final Project Section -->
+    <section id="project">
+        <h2>Projeto Final: Sistema Completo Equal</h2>
+        <p class="section-intro">Construa um microprograma completo que integra todos os módulos do ecossistema Equal.</p>
+
+        <div class="exercise">
+            <h4>🎯 Desafio: Calculadora de Salário Equal</h4>
+            <p>Crie um programa que:</p>
+            <ul style="margin: 1rem 0; padding-left: 2rem; color: var(--text-secondary);">
+                <li>Recebe horas trabalhadas (Equal Work)</li>
+                <li>Calcula salário usando Equal Cores (ALU)</li>
+                <li>Armazena no Equal Bank (memória)</li>
+                <li>Usa Equal Cloud (stack) para operações temporárias</li>
+                <li>Monitora com Equal Security (flags)</li>
+                <li>Exibe resultado via Equal Lambda (INT)</li>
+            </ul>
+
+            <div class="code-block">
+                <pre id="project-code"><span class="code-comment">; Equal Cojet: Seu programa aqui!</span>
+<span class="code-comment">; Estrutura sugerida:</span>
+
+<span class="code-comment">; 1. Inicializar valores</span>
+<span class="code-instruction">MOV</span> <span class="code-register">BX</span>, <span class="code-value">160</span>  <span class="code-comment">; Horas trabalhadas no mês</span>
+<span class="code-instruction">MOV</span> <span class="code-register">AX</span>, <span class="code-value">50</span>   <span class="code-comment">; Taxa por hora: 50 Equal</span>
+
+<span class="code-comment">; 2. Salvar valores originais na Cloud</span>
+<span class="code-instruction">PUSH</span> <span class="code-register">AX</span>
+<span class="code-instruction">PUSH</span> <span class="code-register">BX</span>
+
+<span class="code-comment">; 3. Calcular salário bruto (Cores/ALU)</span>
+<span class="code-instruction">MUL</span> <span class="code-register">BX</span>       <span class="code-comment">; AX = 50 * 160 = 8000</span>
+
+<span class="code-comment">; 4. Calcular desconto (20%)</span>
+<span class="code-instruction">MOV</span> <span class="code-register">CX</span>, <span class="code-register">AX</span>   <span class="code-comment">; Copiar para CX</span>
+<span class="code-instruction">MOV</span> <span class="code-register">BX</span>, <span class="code-value">5</span>    <span class="code-comment">; Divisor para 20% (100/20)</span>
+<span class="code-instruction">DIV</span> <span class="code-register">BX</span>       <span class="code-comment">; AX = desconto</span>
+
+<span class="code-comment">; 5. Calcular salário líquido</span>
+<span class="code-instruction">SUB</span> <span class="code-register">CX</span>, <span class="code-register">AX</span>   <span class="code-comment">; CX = bruto - desconto</span>
+<span class="code-instruction">MOV</span> <span class="code-register">AX</span>, <span class="code-register">CX</span>   <span class="code-comment">; Resultado final em AX</span>
+
+<span class="code-comment">; 6. Armazenar no Bank</span>
+<span class="code-instruction">MOV</span> [<span class="code-value">salary</span>], <span class="code-register">AX</span>
+
+<span class="code-comment">; 7. Verificar Security (flags)</span>
+<span class="code-instruction">CMP</span> <span class="code-register">AX</span>, <span class="code-value">0</span>    <span class="code-comment">; Verifica se salário é positivo</span></pre>
+            </div>
+
+            <button class="btn" onclick="runFinalProject()">Executar Projeto Completo</button>
+            <div class="output" id="output-project"></div>
+
+            <div class="registers" style="margin-top: 2rem;">
+                <div class="register">
+                    <label>Salário Bruto</label>
+                    <input type="text" id="project-gross" value="0" readonly>
+                </div>
+                <div class="register">
+                    <label>Desconto (20%)</label>
+                    <input type="text" id="project-discount" value="0" readonly>
+                </div>
+                <div class="register">
+                    <label>Salário Líquido</label>
+                    <input type="text" id="project-net" value="0" readonly>
+                </div>
+                <div class="register">
+                    <label>Equal Bank Balance</label>
+                    <input type="text" id="project-bank" value="0" readonly>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-message" style="margin-top: 2rem;">
+            <h4>🎓 Parabéns por completar o Equal Assembly Universe!</h4>
+            <p>Você agora compreende os conceitos fundamentais de Assembly através do ecossistema Equal. Continue praticando e explorando!</p>
+        </div>
+    </section>
+
+    <script>
+        // Equal Cojet: Sistema de navegação suave
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Equal Cojet: Estado global do simulador
+        let registers = {
+            AX: 0,
+            BX: 0,
+            CX: 0,
+            DX: 0
+        };
+
+        let flags = {
+            ZF: 0,  // Zero Flag
+            CF: 0,  // Carry Flag
+            SF: 0,  // Sign Flag
+            OF: 0   // Overflow Flag
+        };
+
+        let memory = new Array(16).fill(0);
+        let stack = [];
+
+        // Equal Cojet: Atualizar display dos registradores
+        function updateRegisters() {
+            document.getElementById('input-ax').value = registers.AX;
+            document.getElementById('input-bx').value = registers.BX;
+            document.getElementById('input-cx').value = registers.CX;
+            document.getElementById('input-dx').value = registers.DX;
+        }
+
+        // Equal Cojet: Atualizar flags na interface
+        function updateFlags() {
+            document.getElementById('flag-zf').querySelector('.flag-value').textContent = flags.ZF;
+            document.getElementById('flag-cf').querySelector('.flag-value').textContent = flags.CF;
+            document.getElementById('flag-sf').querySelector('.flag-value').textContent = flags.SF;
+            document.getElementById('flag-of').querySelector('.flag-value').textContent = flags.OF;
+
+            document.getElementById('flag-zf').classList.toggle('active', flags.ZF === 1);
+            document.getElementById('flag-cf').classList.toggle('active', flags.CF === 1);
+            document.getElementById('flag-sf').classList.toggle('active', flags.SF === 1);
+            document.getElementById('flag-of').classList.toggle('active', flags.OF === 1);
+        }
+
+        // Equal Cojet: Calcular flags após operação
+        function calculateFlags(result) {
+            flags.ZF = (result === 0) ? 1 : 0;
+            flags.SF = (result < 0) ? 1 : 0;
+            flags.CF = (result > 65535 || result < 0) ? 1 : 0;
+            flags.OF = (result > 32767 || result < -32768) ? 1 : 0;
+            updateFlags();
+        }
+
+        // Equal Cojet: Adicionar mensagem no output
+        function addOutput(elementId, message, type = 'success') {
+            const output = document.getElementById(elementId);
+            const line = document.createElement('div');
+            line.className = 'output-line';
+            line.style.color = type === 'error' ? '#ff4444' : 'var(--success)';
+            line.textContent = message;
+            output.appendChild(line);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        // Equal Cojet: Limpar output
+        function clearOutput(elementId) {
+            document.getElementById(elementId).innerHTML = '';
+        }
+
+        // Equal Cojet: Destacar registrador
+        function highlightRegister(regId) {
+            document.querySelectorAll('.register').forEach(r => r.classList.remove('active'));
+            document.getElementById(`reg-${regId.toLowerCase()}`).classList.add('active');
+            setTimeout(() => {
+                document.getElementById(`reg-${regId.toLowerCase()}`).classList.remove('active');
+            }, 1000);
+        }
+
+        // Instruções do simulador
+        function executeMOV() {
+            registers.AX = parseInt(document.getElementById('input-bx').value) || 0;
+            registers.BX = parseInt(document.getElementById('input-bx').value) || 0;
+            updateRegisters();
+            calculateFlags(registers.AX);
+            highlightRegister('AX');
+            clearOutput('simulator-output');
+            addOutput('simulator-output', `MOV AX, BX executado`);
+            addOutput('simulator-output', `AX agora contém ${registers.AX} (transferido de BX)`);
+        }
+
+        function executeADD() {
+            const ax = parseInt(document.getElementById('input-ax').value) || 0;
+            const bx = parseInt(document.getElementById('input-bx').value) || 0;
+            registers.AX = ax + bx;
+            registers.BX = bx;
+            updateRegisters();
+            calculateFlags(registers.AX);
+            highlightRegister('AX');
+            clearOutput('simulator-output');
+            addOutput('simulator-output', `ADD AX, BX executado`);
+            addOutput('simulator-output', `${ax} + ${bx} = ${registers.AX}`);
+        }
+
+        function executeSUB() {
+            const ax = parseInt(document.getElementById('input-ax').value) || 0;
+            const bx = parseInt(document.getElementById('input-bx').value) || 0;
+            registers.AX = ax - bx;
+            registers.BX = bx;
+            updateRegisters();
+            calculateFlags(registers.AX);
+            highlightRegister('AX');
+            clearOutput('simulator-output');
+            addOutput('simulator-output', `SUB AX, BX executado`);
+            addOutput('simulator-output', `${ax} - ${bx} = ${registers.AX}`);
+        }
+
+        function executeMUL() {
+            const ax = parseInt(document.getElementById('input-ax').value) || 0;
+            const bx = parseInt(document.getElementById('input-bx').value) || 0;
+            registers.AX = ax * bx;
+            updateRegisters();
+            calculateFlags(registers.AX);
+            highlightRegister('AX');
+            clearOutput('simulator-output');
+            addOutput('simulator-output', `MUL BX executado`);
+            addOutput('simulator-output', `${ax} * ${bx} = ${registers.AX}`);
+        }
+
+        function executeXCHG() {
+            const ax = parseInt(document.getElementById('input-ax').value) || 0;
+            const bx = parseInt(document.getElementById('input-bx').value) || 0;
+            registers.AX = bx;
+            registers.BX = ax;
+            updateRegisters();
+            highlightRegister('AX');
+            setTimeout(() => highlightRegister('BX'), 500);
+            clearOutput('simulator-output');
+            addOutput('simulator-output', `XCHG AX, BX executado`);
+            addOutput('simulator-output', `AX e BX trocaram valores: AX=${bx}, BX=${ax}`);
+        }
+
+        function resetRegisters() {
+            registers = { AX: 0, BX: 0, CX: 0, DX: 0 };
+            flags = { ZF: 0, CF: 0, SF: 0, OF: 0 };
+            updateRegisters();
+            updateFlags();
+            clearOutput('simulator-output');
+            addOutput('simulator-output', 'Registradores resetados para zero');
+        }
+
+        // Demos das lições
+        function demoEqualToken() {
+            clearOutput('output-equal-token');
+            registers.AX = 100;
+            updateRegisters();
+            highlightRegister('AX');
+            addOutput('output-equal-token', '> MOV AX, 100');
+            addOutput('output-equal-token', '✓ 100 Equal Tokens depositados no registrador principal (AX)');
+            addOutput('output-equal-token', `> Valor atual de AX: ${registers.AX}`);
+        }
+
+        function demoEqualWork() {
+            clearOutput('output-equal-work');
+            registers.BX = 8;
+            registers.AX = 50;
+            addOutput('output-equal-work', '> MOV BX, 8   // 8 horas trabalhadas');
+            addOutput('output-equal-work', '> MOV AX, 50  // Taxa: 50 Equal/hora');
+            
+            setTimeout(() => {
+                registers.AX = registers.AX * registers.BX;
+                updateRegisters();
+                highlightRegister('AX');
+                addOutput('output-equal-work', '> MUL BX');
+                addOutput('output-equal-work', `✓ Salário calculado: ${registers.AX} Equal Tokens ganhos!`);
+            }, 1000);
+        }
+
+        function demoCryptoEx() {
+            clearOutput('output-crypto-ex');
+            registers.AX = 200;
+            registers.BX = 0;
+            updateRegisters();
+            
+            addOutput('output-crypto-ex', '> MOV AX, 200  // Você tem 200 Equal Tokens');
+            addOutput('output-crypto-ex', '> MOV BX, 0    // Carteira Work vazia');
+            
+            setTimeout(() => {
+                registers.BX = registers.AX;
+                updateRegisters();
+                highlightRegister('BX');
+                addOutput('output-crypto-ex', '> MOV BX, AX   // Transferindo para Work...');
+            }, 1500);
+            
+            setTimeout(() => {
+                registers.AX = 0;
+                updateRegisters();
+                highlightRegister('AX');
+                addOutput('output-crypto-ex', '> MOV AX, 0    // Esvaziar carteira Equal');
+                addOutput('output-crypto-ex', `✓ Transação completa! AX=${registers.AX}, BX=${registers.BX}`);
+            }, 3000);
+        }
+
+        function demoEqualBank() {
+            clearOutput('output-equal-bank');
+            initMemoryGrid();
+            
+            registers.AX = 1000;
+            updateRegisters();
+            addOutput('output-equal-bank', '> MOV AX, 1000  // 1000 Equal na mão');
+            
+            setTimeout(() => {
+                memory[5] = registers.AX;
+                updateMemoryGrid();
+                addOutput('output-equal-bank', '> MOV [bank_account], AX  // Depositar no banco');
+                addOutput('output-equal-bank', `✓ Depositado na memória[5]: ${memory[5]}`);
+            }, 1500);
+            
+            setTimeout(() => {
+                registers.AX = 0;
+                updateRegisters();
+                highlightRegister('AX');
+                addOutput('output-equal-bank', '> MOV AX, 0  // Esvaziar carteira local');
+            }, 3000);
+            
+            setTimeout(() => {
+                registers.AX = memory[5];
+                updateRegisters();
+                highlightRegister('AX');
+                addOutput('output-equal-bank', '> MOV AX, [bank_account]  // Sacar do banco');
+                addOutput('output-equal-bank', `✓ Sacado da memória! AX agora = ${registers.AX}`);
+            }, 4500);
+        }
+
+        function initMemoryGrid() {
+            const grid = document.getElementById('memory-grid');
+            grid.innerHTML = '';
+            for (let i = 0; i < 16; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'memory-cell';
+                cell.id = `mem-${i}`;
+                cell.innerHTML = `<div style="font-size: 0.7rem; color: var(--text-secondary);">[${i}]</div><div>${memory[i]}</div>`;
+                grid.appendChild(cell);
+            }
+        }
+
+        function updateMemoryGrid() {
+            for (let i = 0; i < 16; i++) {
+                const cell = document.getElementById(`mem-${i}`);
+                if (cell) {
+                    cell.innerHTML = `<div style="font-size: 0.7rem; color: var(--text-secondary);">[${i}]</div><div>${memory[i]}</div>`;
+                    if (memory[i] !== 0) {
+                        cell.classList.add('highlight');
+                    }
+                }
+            }
+        }
+
+        function demoEqualChain() {
+            clearOutput('output-equal-chain');
+            const steps = document.querySelectorAll('#chain-steps .step');
+            steps.forEach(s => s.classList.remove('active', 'completed'));
+            
+            registers.AX = 100;
+            updateRegisters();
+            steps[0].classList.add('active');
+            addOutput('output-equal-chain', '🔗 Bloco 1: MOV AX, 100');
+            
+            setTimeout(() => {
+                steps[0].classList.remove('active');
+                steps[0].classList.add('completed');
+                steps[1].classList.add('active');
+                registers.AX += 50;
+                updateRegisters();
+                addOutput('output-equal-chain', '🔗 Bloco 2: ADD AX, 50');
+            }, 1500);
+            
+            setTimeout(() => {
+                steps[1].classList.remove('active');
+                steps[1].classList.add('completed');
+                steps[2].classList.add('active');
+                registers.AX -= 30;
+                updateRegisters();
+                addOutput('output-equal-chain', '🔗 Bloco 3: SUB AX, 30');
+            }, 3000);
+            
+            setTimeout(() => {
+                steps[2].classList.remove('active');
+                steps[2].classList.add('completed');
+                steps[3].classList.add('active');
+                registers.BX = registers.AX;
+                updateRegisters();
+                addOutput('output-equal-chain', '🔗 Bloco 4: MOV BX, AX');
+                setTimeout(() => {
+                    steps[3].classList.remove('active');
+                    steps[3].classList.add('completed');
+                    addOutput('output-equal-chain', `✓ Chain completa! Resultado final: ${registers.BX}`);
+                }, 1500);
+            }, 4500);
+        }
+
+        function demoEqualCores() {
+            clearOutput('output-equal-cores');
+            
+            registers.AX = 25;
+            registers.BX = 75;
+            updateRegisters();
+            addOutput('output-equal-cores', '⚙️ Core recebe: AX=25, BX=75');
+            
+            setTimeout(() => {
+                registers.AX += registers.BX;
+                updateRegisters();
+                highlightRegister('AX');
+                addOutput('output-equal-cores', '⚙️ Core executa: ADD AX, BX → 25 + 75 = 100');
+            }, 1500);
+            
+            setTimeout(() => {
+                registers.AX -= 20;
+                updateRegisters();
+                highlightRegister('AX');
+                addOutput('output-equal-cores', '⚙️ Core executa: SUB AX, 20 → 100 - 20 = 80');
+            }, 3000);
+            
+            setTimeout(() => {
+                registers.AX *= registers.BX;
+                updateRegisters();
+                highlightRegister('AX');
+                addOutput('output-equal-cores', `⚙️ Core executa: MUL BX → 80 * 75 = ${registers.AX}`);
+                addOutput('output-equal-cores', '✓ Todas as operações completadas pela ALU!');
+            }, 4500);
+        }
+
+        function demoEqualCloud() {
+            clearOutput('output-equal-cloud');
+            const stackDisplay = document.getElementById('stack-display');
+            stackDisplay.innerHTML = '<div style="text-align: center; color: var(--text-secondary);">Stack vazia</div>';
+            
+            registers.AX = 100;
+            updateRegisters();
+            addOutput('output-equal-cloud', '☁️ MOV AX, 100  // Preparar dados');
+            
+            setTimeout(() => {
+                stack.push(registers.AX);
+                updateStackDisplay(stackDisplay);
+                addOutput('output-equal-cloud', '☁️ PUSH AX  // Upload para cloud');
+                addOutput('output-equal-cloud', `✓ Valor ${registers.AX} enviado para a nuvem`);
+            }, 1500);
+            
+            setTimeout(() => {
+                registers.AX = 0;
+                updateRegisters();
+                highlightRegister('AX');
+                addOutput('output-equal-cloud', '☁️ MOV AX, 0  // Limpar local');
+            }, 3000);
+            
+            setTimeout(() => {
+                registers.BX = stack.pop();
+                updateStackDisplay(stackDisplay);
+                updateRegisters();
+                highlightRegister('BX');
+                addOutput('output-equal-cloud', '☁️ POP BX  // Download da cloud');
+                addOutput('output-equal-cloud', `✓ Valor ${registers.BX} recuperado da nuvem!`);
+            }, 4500);
+        }
+
+        function updateStackDisplay(container) {
+            if (stack.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: var(--text-secondary);">Stack vazia</div>';
+            } else {
+                container.innerHTML = '';
+                stack.forEach((val, idx) => {
+                    const item = document.createElement('div');
+                    item.style.cssText = 'background: var(--accent); color: var(--bg-primary); padding: 0.8rem; border-radius: 6px; text-align: center; font-weight: 600; animation: slideIn 0.3s ease-out;';
+                    item.textContent = val;
+                    container.appendChild(item);
+                });
+            }
+        }
+
+        function demoEqualLambda() {
+            clearOutput('output-equal-lambda');
+            addOutput('output-equal-lambda', '🌐 MOV AH, 09h  // Função: Exibir string');
+            addOutput('output-equal-lambda', '🌐 LEA DX, message  // Carregar mensagem');
+            
+            setTimeout(() => {
+                addOutput('output-equal-lambda', '🌐 INT 21h  // Chamando Equal Lambda...');
+            }, 1500);
+            
+            setTimeout(() => {
+                addOutput('output-equal-lambda', '');
+                addOutput('output-equal-lambda', '═══════════════════════════════════');
+                addOutput('output-equal-lambda', '  Olá do Equal Assembly Universe!');
+                addOutput('output-equal-lambda', '  Interrupção executada com sucesso');
+                addOutput('output-equal-lambda', '═══════════════════════════════════');
+                addOutput('output-equal-lambda', '');
+                addOutput('output-equal-lambda', '✓ Sistema operacional respondeu via Lambda');
+            }, 3000);
+        }
+
+        function demoEqualSecurity() {
+            clearOutput('output-equal-security');
+            
+            registers.AX = 5;
+            updateRegisters();
+            addOutput('output-equal-security', '🔒 MOV AX, 5');
+            
+            setTimeout(() => {
+                registers.AX -= 5;
+                updateRegisters();
+                calculateFlags(registers.AX);
+                addOutput('output-equal-security', '🔒 SUB AX, 5  // 5 - 5 = 0');
+                addOutput('output-equal-security', '⚠️ ALERTA: Zero Flag (ZF) = 1 → Resultado é zero!');
+            }, 1500);
+            
+            setTimeout(() => {
+                registers.AX = 3;
+                updateRegisters();
+                addOutput('output-equal-security', '🔒 MOV AX, 3');
+            }, 3500);
+            
+            setTimeout(() => {
+                registers.AX -= 5;
+                updateRegisters();
+                calculateFlags(registers.AX);
+                addOutput('output-equal-security', '🔒 SUB AX, 5  // 3 - 5 = -2');
+                addOutput('output-equal-security', '⚠️ ALERTA: Sign Flag (SF) = 1 → Número negativo!');
+                addOutput('output-equal-security', '⚠️ ALERTA: Carry Flag (CF) = 1 → Borrow necessário!');
+                addOutput('output-equal-security', '✓ Equal Security detectou todas as condições');
+            }, 5000);
+        }
+
+        // Exercícios
+        let draggedElement = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initMemoryGrid();
+            setupDragAndDrop();
+        });
+
+        function setupDragAndDrop() {
+            const draggables = document.querySelectorAll('.drag-item');
+            const containers = document.querySelectorAll('.drag-items');
+
+            draggables.forEach(item => {
+                item.addEventListener('dragstart', () => {
+                    draggedElement = item;
+                    item.classList.add('dragging');
+                });
+
+                item.addEventListener('dragend', () => {
+                    item.classList.remove('dragging');
+                });
+            });
+
+            containers.forEach(container => {
+                container.addEventListener('dragover', e => {
+                    e.preventDefault();
+                });
+
+                container.addEventListener('drop', e => {
+                    e.preventDefault();
+                    if (draggedElement) {
+                        container.appendChild(draggedElement);
+                    }
+                });
+            });
+        }
+
+        function checkExercise1() {
+            const solution = document.getElementById('solution-area');
+            const items = Array.from(solution.children).map(el => el.textContent);
+            const correct = ['MOV AX, 100', 'MOV BX, AX', 'MOV AX, 0'];
+            
+            clearOutput('output-exercise1');
+            
+            if (items.length !== 3) {
+                addOutput('output-exercise1', '❌ Você precisa ter exatamente 3 instruções', 'error');
+                return;
+            }
+
+            const isCorrect = items.every((item, idx) => item === correct[idx]);
+            
+            if (isCorrect) {
+                addOutput('output-exercise1', '✓ Perfeito! Sequência correta:');
+                addOutput('output-exercise1', '1. MOV AX, 100 → Coloca 100 Equal Tokens em AX');
+                addOutput('output-exercise1', '2. MOV BX, AX → Transfere de AX para BX');
+                addOutput('output-exercise1', '3. MOV AX, 0 → Limpa a carteira Equal');
+                addOutput('output-exercise1', '🎉 Transação na Crypto-Ex completada!');
+            } else {
+                addOutput('output-exercise1', '❌ Sequência incorreta. Tente novamente!', 'error');
+                addOutput('output-exercise1', 'Dica: Primeiro coloque o valor, depois transfira, e por fim limpe', 'error');
+            }
+        }
+
+        function checkQuiz(element, isCorrect) {
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+                opt.classList.remove('correct', 'incorrect');
+            });
+
+            clearOutput('output-quiz');
+
+            if (isCorrect) {
+                element.classList.add('correct');
+                addOutput('output-quiz', '✓ Correto! Quando o resultado é zero, a Zero Flag (ZF) é ativada.');
+                addOutput('output-quiz', 'O Equal Security detectou que 10 - 10 = 0 e levantou o alerta ZF=1');
+            } else {
+                element.classList.add('incorrect');
+                addOutput('output-quiz', '❌ Incorreto. Quando o resultado é exatamente zero, a ZF é ativada.', 'error');
+            }
+
+            setTimeout(() => {
+                options.forEach(opt => opt.style.pointerEvents = 'auto');
+            }, 3000);
+        }
+
+        function checkExercise3() {
+            const blank1 = document.getElementById('blank1').value;
+            const blank2 = document.getElementById('blank2').value;
+            const blank3 = document.getElementById('blank3').value;
+
+            clearOutput('output-exercise3');
+
+            if (blank1 === '500' && blank2 === 'AX' && blank3 === 'AX') {
+                addOutput('output-exercise3', '✓ Código perfeito!');
+                addOutput('output-exercise3', 'Você entendeu como usar o Equal Bank (memória):');
+                addOutput('output-exercise3', '1. MOV AX, 500 → Preparar o valor');
+                addOutput('output-exercise3', '2. MOV [bank_account], AX → Depositar na memória');
+                addOutput('output-exercise3', '3. MOV AX, [bank_account] → Sacar da memória');
+                addOutput('output-exercise3', '🎉 Operação bancária completa!');
+            } else {
+                addOutput('output-exercise3', '❌ Verifique os valores:', 'error');
+                if (blank1 !== '500') addOutput('output-exercise3', '• Primeiro campo: deve ser 500', 'error');
+                if (blank2 !== 'AX') addOutput('output-exercise3', '• Segundo campo: deve ser AX', 'error');
+                if (blank3 !== 'AX') addOutput('output-exercise3', '• Terceiro campo: deve ser AX', 'error');
+            }
+        }
+
+        function pushToStack() {
+            const input = document.getElementById('stack-input');
+            const value = parseInt(input.value);
+            
+            if (isNaN(value)) {
+                clearOutput('output-exercise4');
+                addOutput('output-exercise4', '❌ Digite um número válido', 'error');
+                return;
+            }
+
+            stack.push(value);
+            const stackVisual = document.getElementById('stack-visual');
+            
+            stackVisual.innerHTML = '';
+            stack.forEach((val, idx) => {
+                const item = document.createElement('div');
+                item.style.cssText = 'background: var(--accent); color: var(--bg-primary); padding: 0.8rem; border-radius: 6px; text-align: center; font-weight: 600; animation: slideIn 0.3s ease-out;';
+                item.textContent = val;
+                stackVisual.appendChild(item);
+            });
+
+            clearOutput('output-exercise4');
+            addOutput('output-exercise4', `☁️ PUSH ${value} → Empilhado na Equal Cloud`);
+            addOutput('output-exercise4', `Stack agora tem ${stack.length} item(ns)`);
+            
+            input.value = '';
+        }
+
+        function popFromStack() {
+            if (stack.length === 0) {
+                clearOutput('output-exercise4');
+                addOutput('output-exercise4', '❌ Stack vazia! Nada para desempilhar', 'error');
+                return;
+            }
+
+            const value = stack.pop();
+            const stackVisual = document.getElementById('stack-visual');
+            
+            if (stack.length === 0) {
+                stackVisual.innerHTML = '<div style="text-align: center; color: var(--text-secondary);">Stack vazia</div>';
+            } else {
+                stackVisual.innerHTML = '';
+                stack.forEach((val, idx) => {
+                    const item = document.createElement('div');
+                    item.style.cssText = 'background: var(--accent); color: var(--bg-primary); padding: 0.8rem; border-radius: 6px; text-align: center; font-weight: 600;';
+                    item.textContent = val;
+                    stackVisual.appendChild(item);
+                });
+            }
+
+            clearOutput('output-exercise4');
+            addOutput('output-exercise4', `☁️ POP → Desempilhado valor: ${value}`);
+            addOutput('output-exercise4', `Stack agora tem ${stack.length} item(ns)`);
+        }
+
+        // Projeto Final
+        function runFinalProject() {
+            clearOutput('output-project');
+            
+            addOutput('output-project', '🚀 Iniciando Sistema Completo Equal...');
+            addOutput('output-project', '');
+            
+            setTimeout(() => {
+                const hours = 160;
+                const rate = 50;
+                const gross = hours * rate;
+                
+                addOutput('output-project', '📊 Passo 1: Cálculo de salário bruto');
+                addOutput('output-project', `   Horas: ${hours} × Taxa: ${rate} = ${gross} Equal`);
+                document.getElementById('project-gross').value = gross;
+            }, 1000);
+            
+            setTimeout(() => {
+                const gross = 8000;
+                const discount = gross / 5;
+                
+                addOutput('output-project', '');
+                addOutput('output-project', '💰 Passo 2: Cálculo de desconto (20%)');
+                addOutput('output-project', `   Desconto: ${discount} Equal`);
+                document.getElementById('project-discount').value = discount;
+            }, 2500);
+            
+            setTimeout(() => {
+                const gross = 8000;
+                const discount = 1600;
+                const net = gross - discount;
+                
+                addOutput('output-project', '');
+                addOutput('output-project', '✅ Passo 3: Salário líquido');
+                addOutput('output-project', `   ${gross} - ${discount} = ${net} Equal`);
+                document.getElementById('project-net').value = net;
+            }, 4000);
+            
+            setTimeout(() => {
+                const net = 6400;
+                
+                addOutput('output-project', '');
+                addOutput('output-project', '🏦 Passo 4: Depósito no Equal Bank');
+                addOutput('output-project', `   Armazenado ${net} Equal na memória`);
+                document.getElementById('project-bank').value = net;
+            }, 5500);
+            
+            setTimeout(() => {
+                addOutput('output-project', '');
+                addOutput('output-project', '🔒 Passo 5: Equal Security verificado');
+                addOutput('output-project', '   ✓ ZF=0 (valor não é zero)');
+                addOutput('output-project', '   ✓ SF=0 (valor positivo)');
+                addOutput('output-project', '   ✓ Todas as flags OK');
+            }, 7000);
+            
+            setTimeout(() => {
+                addOutput('output-project', '');
+                addOutput('output-project', '═══════════════════════════════════════');
+                addOutput('output-project', '  🎉 PROJETO COMPLETO EXECUTADO!');
+                addOutput('output-project', '═══════════════════════════════════════');
+                addOutput('output-project', '');
+                addOutput('output-project', '✓ Equal Work: Calculado horas × taxa');
+                addOutput('output-project', '✓ Equal Cores: ALU processou multiplicação e divisão');
+                addOutput('output-project', '✓ Equal Bank: Valor armazenado na memória');
+                addOutput('output-project', '✓ Equal Security: Todas as flags verificadas');
+                addOutput('output-project', '✓ Equal Chain: Sequência de instruções executada');
+                addOutput('output-project', '');
+                addOutput('output-project', '🎓 Parabéns! Você dominou o Equal Assembly Universe!');
+            }, 8500);
+        }
+
+        // Inicializar na carga da página
+        window.addEventListener('load', () => {
+            updateRegisters();
+            updateFlags();
+        });
+    </script>
+</body>
+</html>
